@@ -5,7 +5,6 @@ const usernameInput = document.getElementById('username-input');
 const messageInput = document.getElementById('message-input');
 const connectBtn = document.getElementById('connect-btn');
 const sendBtn = document.getElementById('send-btn');
-const output = document.querySelector("#output");
 
 let socket = null;
 
@@ -44,7 +43,8 @@ connectBtn.addEventListener('click', () => {
     return;
   }
   const username = usernameInput.value.trim() || 'Anonymous';
-  socket = new WebSocket(`ws://localhost:3001?username=${encodeURIComponent(username)}`);
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  socket = new WebSocket(`${protocol}//${window.location.host}?username=${encodeURIComponent(username)}`);
 
   socket.onopen = () => setConnected(true);
 

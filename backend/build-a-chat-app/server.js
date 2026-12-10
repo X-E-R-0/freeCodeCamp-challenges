@@ -1,6 +1,6 @@
 import http from 'http';
 import fs, { fdatasync } from 'fs';
-import { WebSocketServer } from 'ws';
+import { WebSocket, WebSocketServer } from 'ws';
 
 const PORT = 3001;
 
@@ -73,6 +73,6 @@ wss.on("connection", (socket, req) => {
     });
 });
  
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
     console.log("http://localhost:" + PORT);
 });
